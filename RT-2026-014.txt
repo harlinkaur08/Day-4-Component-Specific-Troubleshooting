@@ -1,0 +1,29 @@
+SERVICE TICKET – RANGOLI TEXTILES
+
+Ticket ID: RT-2026-014
+Client: Rangoli Textiles
+Location: Surat
+Terminal: RT-PC-04
+Tested System: Dell G15 5511
+
+Reported_Symptom: Occasional slow performance during billing operations.
+
+RAM: PASS
+Command: Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Microsoft-Windows-MemoryDiagnostics-Results'} -MaxEvents 1
+Evidence: "The Windows Memory Diagnostic tested the computer's memory and detected no errors"
+
+STORAGE: WARN
+Command: chkdsk C: and Get-PhysicalDisk | Get-StorageReliabilityCounter
+Evidence: "CHKDSK C: - Access is denied."
+Additional Evidence: "Temperature : 48" and "Wear : 0"
+Note: Some storage reliability fields were not exposed.
+
+DISPLAY: PASS
+Command: dxdiag /t gpu_report.txt and Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='Display';StartTime=(Get-Date).AddDays(-30)}
+Evidence: "Card name: NVIDIA GeForce RTX 3050 Laptop GPU"
+Additional Evidence: "Zero Display events"
+
+Final Action: Monitor
+
+Technician Note:
+RAM diagnostic detected no errors. Storage reliability data was partially available, and the read-only CHKDSK check could not be completed. Both display adapters were detected, and no Display events were found in the last 30 days. Continue monitoring and investigate storage access if the issue persists.
